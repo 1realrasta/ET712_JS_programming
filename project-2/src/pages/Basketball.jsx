@@ -1,5 +1,8 @@
+import Card from "../components/card";
+import products from "../data/products";
 
-function Basketball() {
+
+function Basketball({ addToCart }) {
   return (
     <main className="sport-page">
       <h1>WHEELCHAIR BASKETBALL</h1>
@@ -13,7 +16,14 @@ function Basketball() {
         <h2>SHOP BASKETBALL EQUIPMENT</h2>
 
         <div className="product-grid">
-          {/* Products will go here */}
+          {products.map((product) => (
+  <Card
+    key={product.id}
+    product={product}
+    onAddToCart={addToCart}
+    onViewDetails={() => {}}
+  />
+))}
         </div>
       </section>
     </main>
